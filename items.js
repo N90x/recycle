@@ -61,7 +61,9 @@ function spawnLoad() {
         new Item(preset.name, preset.material, preset.value) 
     }
     for (let robot of robots) {
-        robot.scan()
+        if (!robot.held && !robot.target) {
+            robot.scan()
+        }
     }
     
     lastLoadMs = millis()
