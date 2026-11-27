@@ -69,7 +69,9 @@ class Robot {
     }
 
     scan() {
-        console.log('scanning')
+        //console.log('scanning')
+        this.held = undefined
+        this.target = undefined
         for (let item of items) {
             let distFromBin = Math.abs(item.pos.x - this.bin.pos.x)
             if (item != dragItem && item.material == this.material && distFromBin > binW) {
