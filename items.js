@@ -139,6 +139,13 @@ function mousePressed() {
                 }
                 
             }
+            if (mouseInBoundsCentre(bin.autoCollectButton.x, bin.autoCollectButton.y, bin.autoCollectButton.w, bin.autoCollectButton.h)) {
+                if (playerMoney >= 40 && !bin.autocollect) {
+                    playerMoney -= 40
+                    bin.autocollect = true
+                }
+                
+            }
         }
     }
 
