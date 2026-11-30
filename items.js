@@ -34,7 +34,7 @@ async function loadItems() {
 }
 
 function setupItems() {
-    itemSpawnPos = {x: -50, y: cornerGap/2}
+    itemSpawnPos = {x: 5, y: cornerGap/2}
 }
 
 
