@@ -12,6 +12,10 @@ let binPresets = [
 
 ]
 
+function moneypls() {
+    playerMoney = 99999
+}
+
 class Bin {
     constructor(x, material, col) {
         this.material = material
@@ -40,6 +44,12 @@ class Bin {
             x: this.pos.x, y: 40, w: 100, h: 20
         }
 
+        
+        this.autoCollectButton = {
+            x: this.pos.x, y: 65, w: 100, h: 20
+        }
+
+        this.autocollect = false
 
         this.left = Bodies.rectangle(this.sides.left.x, this.sides.left.y, this.sides.left.w, this.sides.left.h, { isStatic: true })
         this.right = Bodies.rectangle(this.sides.right.x, this.sides.right.y, this.sides.right.w, this.sides.right.h, { isStatic: true })
@@ -48,7 +58,7 @@ class Bin {
 
         this.circlePos.y = this.left.position.y-this.h/2
 
-        this.needsCollecing = true
+        this.needsCollecting = false
 
         this.vertices = [
             { x: this.pos.x - binW / 2, y: this.pos.y - binH / 2 }, // TOP LEFT
@@ -74,20 +84,34 @@ class Bin {
 
         rect(this.robotButton.x, this.robotButton.y, this.robotButton.w, this.robotButton.h)
         rect(this.upgradeButton.x, this.upgradeButton.y, this.upgradeButton.w, this.upgradeButton.h)
+         if (!this.autocollect) {
+            rect(this.autoCollectButton.x, this.autoCollectButton.y, this.autoCollectButton.w, this.autoCollectButton.h)
+        }
         fill(255)
         textSize(12)
         text('Upgrade (£5)', this.upgradeButton.x, this.upgradeButton.y)
         text('Buy Robot (£100)', this.robotButton.x, this.robotButton.y)
 
+        if (!this.autocollect) {
+            text('Autocollect (£40)', this.autoCollectButton.x, this.autoCollectButton.y)
+        } else {
+            if (clock.m>=50 &&  !this.needsCollecting) {
+                this.needsCollecting = true
+            }
+        }
+
         if (this.needsCollecting) {
             fill('#b72121')
         } else {
-            fill('#3ab721')
+            if (this.autocollect) {
+                fill('#b78512')
+            } else {
+               fill('#3ab721') 
+            }
+            
         }
 
         circle(this.circlePos.x, this.circlePos.y, this.circlePos.d)
-
-
 
     }
 
