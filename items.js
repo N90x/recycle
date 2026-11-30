@@ -31,7 +31,7 @@ async function loadItems() {
 }
 
 function setupItems() {
-    itemSpawnPos = {x: width-150, y: 100}
+    itemSpawnPos = {x: -50, y: cornerGap/2}
 }
 
 
@@ -81,7 +81,7 @@ class Item {
         this.w = this.img.width
         this.h = this.img.height
 
-        this.body = Matter.Bodies.rectangle(this.pos.x, this.pos.y, this.w, this.h, { mass: this.mass })
+        this.body = Matter.Bodies.rectangle(this.pos.x, this.pos.y, this.w, this.h)
         Composite.add(engine.world, this.body)
 
         let vscl = 6
