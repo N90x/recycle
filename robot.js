@@ -74,7 +74,7 @@ class Robot {
         this.target = undefined
         for (let item of items) {
             let distFromBin = Math.abs(item.pos.x - this.bin.pos.x)
-            if (item != dragItem && item.material == this.material && distFromBin > binW) {
+            if (item != dragItem && item.material == this.material && distFromBin > binW/2) {
                 this.target = item
             }
         }
