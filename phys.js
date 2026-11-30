@@ -13,10 +13,10 @@ function createBounds(thick) {
     let top = Bodies.rectangle(width/2, -thick/2, width, thick, param)
     let bottom = Bodies.rectangle(width/2, height + thick/2, width, thick, param)
 
-    let left = Bodies.rectangle(-thick/2, (height/2) + cornerGap, thick, height - cornerGap, param)
+    let left = Bodies.rectangle(-thick/2, height/2, thick, height, param)
     let right = Bodies.rectangle(width+thick/2, height/2, thick, height, param)
 
-    Composite.add(engine.world, [bottom,left,right])
+    Composite.add(engine.world, [top,bottom,left,right])
 }
 
 
