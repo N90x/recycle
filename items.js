@@ -103,6 +103,11 @@ class Item {
         //rect(0, 0, this.w, this.h)
         pop()
 
+        if (this.pos.y>height*3) {
+            console.log('deleting item that fell out of world')
+            this.del()
+        }
+
     }
 
     del() {
