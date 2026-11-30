@@ -54,7 +54,8 @@ function keyPressed() {
 }
 
 function draw() {
-  background(colours.bg);
+  image(bgImg, centre.x, centre.y, width, height)
+
 
   if (!pauseTime) {
     gameTime+=deltaTime/1000 // Seconds i.e mintues
