@@ -24,7 +24,10 @@ let itemImgs = []
 
 let items = []
 
+let bgImg;
+
 async function loadItems() {
+    bgImg = await loadImage('recycle/bg.jpg')
     for (let preset of itemPresets) {
         itemImgs[preset.name] = await loadImage(`recycle/${preset.name}.png`)
     }
