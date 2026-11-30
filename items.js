@@ -87,9 +87,9 @@ class Item {
         this.body = Matter.Bodies.rectangle(this.pos.x, this.pos.y, this.w, this.h)
         Composite.add(engine.world, this.body)
 
-        let vscl = 6
-        let vx = (Math.random()-1)*vscl
-        let vy = (Math.random()-1)*vscl
+        let vscl = 18
+        let vx = vscl + getRandomInt(5)
+        let vy = 0-getRandomInt(vscl/2)
         Matter.Body.setVelocity(this.body, {x:vx, y:vy})
         items.push(this)
     }
